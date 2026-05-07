@@ -104,7 +104,7 @@
       font-family: 'Inter', sans-serif;
     }
 
-    .nav-cart:hover { background: var(--green-light); }
+    .nav-cart:hover { background: var(--green-light);  }
     .nav-cart:active { transform: scale(0.97); }
     .nav-cart.pop { animation: pop 0.2s ease; }
 
@@ -890,6 +890,257 @@
       .trust-grid { grid-template-columns: 1fr; }
       nav { padding: 0.75rem 1rem; }
     }
+
+    #cart-panel{
+  position:fixed;
+  top:0;
+  right:-450px;
+  width:420px;
+  max-width:100%;
+  height:100vh;
+
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(18px);
+
+  z-index:999;
+  transition:0.45s cubic-bezier(.22,1,.36,1);
+
+  display:flex;
+  flex-direction:column;
+
+  box-shadow:-20px 0 60px rgba(0,0,0,.15);
+  border-left:1px solid rgba(0,0,0,.05);
+}
+
+#cart-panel.open{
+  right:0;
+}
+
+/* HEADER */
+.cart-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:1.5rem;
+
+  background:linear-gradient(135deg,#1a5d3a,#2d7a4f);
+  color:white;
+
+  position:relative;
+}
+
+/* subtle shine line */
+.cart-header::after{
+  content:'';
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);
+}
+
+.cart-header h2{
+  font-size:1.2rem;
+  display:flex;
+  gap:.6rem;
+  align-items:center;
+}
+
+/* CLOSE BUTTON */
+.close-btn{
+  width:38px;
+  height:38px;
+  border:none;
+  border-radius:50%;
+  background:rgba(255,255,255,.2);
+  color:white;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  cursor:pointer;
+  transition:.3s;
+}
+
+.close-btn:hover{
+  background:rgba(255,255,255,.35);
+  transform:rotate(90deg);
+}
+
+/* CART ITEMS AREA */
+.cart-items{
+  flex:1;
+  overflow-y:auto;
+  padding:1rem;
+
+  scrollbar-width: thin;
+}
+
+.cart-items::-webkit-scrollbar{
+  width:6px;
+}
+
+.cart-items::-webkit-scrollbar-thumb{
+  background:#ccc;
+  border-radius:10px;
+}
+
+/* EMPTY STATE */
+.empty-cart{
+  text-align:center;
+  padding:3rem 1rem;
+  opacity:.7;
+  animation:fadeIn .4s ease;
+}
+
+.empty-cart .emoji{
+  font-size:2.5rem;
+  margin-bottom:.5rem;
+}
+
+/* CART ITEM CARD */
+.cart-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:1rem;
+  margin-bottom:.8rem;
+
+  background:white;
+  border-radius:16px;
+
+  box-shadow:0 6px 18px rgba(0,0,0,.06);
+
+  transition:.3s;
+}
+
+.cart-item:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+
+/* qty buttons */
+.qty-btn{
+  width:28px;
+  height:28px;
+
+  border:none;
+  border-radius:8px;
+
+  background:#1a5d3a;
+  color:white;
+
+  cursor:pointer;
+  transition:.2s;
+}
+
+.qty-btn:hover{
+  transform:scale(1.1);
+  background:#2d7a4f;
+}
+
+/* FOOTER */
+.cart-footer{
+  padding:1.5rem;
+
+  background:linear-gradient(to top,#f8f8f8,#ffffff);
+  border-top:1px solid #eee;
+
+  animation:slideUp .4s ease;
+}
+
+/* TOTAL BOX */
+.cart-total{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  font-size:1.2rem;
+  font-weight:700;
+
+  margin-bottom:1rem;
+  padding:.8rem 1rem;
+
+  background:white;
+  border-radius:12px;
+
+  box-shadow:0 5px 15px rgba(0,0,0,.06);
+}
+
+/* INPUTS */
+.form-input{
+  width:100%;
+  padding:.9rem 1rem;
+
+  border:1px solid #e6e6e6;
+  border-radius:12px;
+
+  margin-bottom:.8rem;
+
+  transition:.3s;
+}
+
+.form-input:focus{
+  outline:none;
+  border-color:#1a5d3a;
+  box-shadow:0 0 0 3px rgba(26,93,58,.1);
+}
+
+/* PAY BUTTON */
+.pay-btn{
+  width:100%;
+  border:none;
+
+  padding:1rem;
+  border-radius:14px;
+
+  font-weight:700;
+  color:white;
+
+  background:linear-gradient(135deg,#1a5d3a,#2d7a4f);
+
+  cursor:pointer;
+  transition:.3s;
+
+  position:relative;
+  overflow:hidden;
+}
+
+.pay-btn::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.3),transparent);
+  transition:.5s;
+}
+
+.pay-btn:hover::before{
+  left:100%;
+}
+
+.pay-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 25px rgba(26,93,58,.25);
+}
+
+/* ANIMATIONS */
+@keyframes slideUp{
+  from{transform:translateY(20px);opacity:0;}
+  to{transform:translateY(0);opacity:1;}
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
   </style>
 <base target="_blank">
 </head>
@@ -1243,7 +1494,9 @@
             <div class="cart-item-image">${p.emoji}</div>
             <div class="cart-item-info">
               <div class="cart-item-name">${p.name}</div>
-              <div class="cart-item-price">৳${(p.price * qty).toLocaleString('en-BD')}</div>
+              <div class="cart-item-price"> <span> </span>
+  ৳ {(p.price * qty).toLocaleString('en-BD')}
+</div>
             </div>
             <div class="qty-ctrl">
               <button class="qty-btn" onclick="setQty('${pid}', ${qty - 1})">−</button>

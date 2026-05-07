@@ -31,12 +31,12 @@ orders = db["orders"]
 # PRODUCTS (server-side truth)
 # =========================
 PRODUCTS = {
-    "p1": {"name": "Wireless Earbuds",  "price": 5, "emoji": "🎧"},
-    "p2": {"name": "Phone Case",        "price": 3,  "emoji": "📱"},
-    "p3": {"name": "USB-C Cable",       "price": 18,  "emoji": "🔌"},
-    "p4": {"name": "Power Bank 10000mAh","price": 9, "emoji": "🔋"},
-    "p5": {"name": "Screen Protector",  "price": 12,  "emoji": "🛡️"},
-    "p6": {"name": "Smart Watch Strap", "price": 28,  "emoji": "⌚"},
+    "p1": {"name": "Wireless Earbuds",  "price": 5, "emoji": "🎧" , "description": "High-quality wireless earbuds for immersive audio experience.", "image": "earbuds.jpg"},
+    "p2": {"name": "Phone Case",        "price": 3,  "emoji": "📱", "description": "Durable phone case for protection.", "image": "phone-case.jpg"},
+    "p3": {"name": "USB-C Cable",       "price": 18,  "emoji": "🔌", "description": "Fast-charging USB-C cable.", "image": "usb-cable.jpg"},
+    "p4": {"name": "Power Bank 10000mAh","price": 9, "emoji": "🔋", "description": "Portable power bank for on-the-go charging.", "image": "power-bank.jpg"},
+    "p5": {"name": "Screen Protector",  "price": 12,  "emoji": "🛡️", "description": "Protective screen protector for your device.", "image": "screen-protector.jpg"},
+    "p6": {"name": "Smart Watch Strap", "price": 28,  "emoji": "⌚", "description": "Comfortable and stylish smart watch strap.", "image": "smart-watch-strap.jpg"},
 }
 
 # =========================
